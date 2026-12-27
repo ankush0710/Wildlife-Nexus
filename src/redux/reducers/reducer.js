@@ -1,7 +1,43 @@
-import React from 'react';
-import {FETCH_BLOG_DATA, FETCH_PROGRAM_DATA, FETCH_WILDLIFE_DATA, FETCH_GOV_PROGRAM_DATA, FETCH_TEAM_DATA} from '../action/actionType';
+import {
+  FETCH_BLOG_REQUEST,
+  FETCH_BLOG_DATA,
+  FETCH_BLOG_FAILURE,
+  FETCH_PROGRAM_REQUEST,
+  FETCH_PROGRAM_DATA,
+  FETCH_PROGRAM_FAILURE,
+  FETCH_WILDLIFE_REQUEST,
+  FETCH_WILDLIFE_DATA,
+  FETCH_WILDLIFE_FAILURE,
+  FETCH_GOV_PROGRAM_REQUEST,
+  FETCH_GOV_PROGRAM_DATA,
+  FETCH_GOV_PROGRAM_FAILURE,
+  FETCH_TEAM_REQUEST,
+  FETCH_TEAM_DATA,
+  FETCH_TEAM_FAILURE,
+} from '../action/actionType';
 
 const initialState = {
+    loading: {
+        ProgramData: false,
+        BlogData: false,
+        WildlifeData: false,
+        GovProgram: false,
+        TeamData: false,
+    },
+    errors: {
+        ProgramData: null,
+        BlogData: null,
+        WildlifeData: null,
+        GovProgram: null,
+        TeamData: null,
+    },
+    fetched: {
+        ProgramData: false,
+        BlogData: false,
+        WildlifeData: false,
+        GovProgram: false,
+        TeamData: false,
+    },
     //state variable for program data
     ProgramData : [],
 
@@ -330,49 +366,122 @@ const initialState = {
         USA : "Green Card",
         UK: "National Insurance",
         Russia: "Internal passport of Russia",
-        Canada: "SSIN / Passport",
-        Austalia: "Driver License / Passport",
-        SouthAfrica: "Passport / Citizenship",
+        Canada: "SIN / Passport",
+        Australia: "Driver License / Passport",
+        "South Africa": "Passport / Citizenship",
     }
 }
 
-const reducer = (state=initialState, action) => {
-
-    // fetch the data from the api and store it in the localStorage
-    switch(action.type) {
+const reducer = (state = initialState, action) => {
+    switch (action.type) {
+        case FETCH_PROGRAM_REQUEST:
+            return {
+                ...state,
+                loading: { ...state.loading, ProgramData: true },
+                errors: { ...state.errors, ProgramData: null },
+            };
         case FETCH_PROGRAM_DATA:
             return {
                 ...state,
                 ProgramData: action.payload,
+                loading: { ...state.loading, ProgramData: false },
+                errors: { ...state.errors, ProgramData: null },
+                fetched: { ...state.fetched, ProgramData: true },
             };
-        
+        case FETCH_PROGRAM_FAILURE:
+            return {
+                ...state,
+                loading: { ...state.loading, ProgramData: false },
+                errors: { ...state.errors, ProgramData: action.payload },
+            };
+
+        case FETCH_BLOG_REQUEST:
+            return {
+                ...state,
+                loading: { ...state.loading, BlogData: true },
+                errors: { ...state.errors, BlogData: null },
+            };
         case FETCH_BLOG_DATA:
             return {
                 ...state,
                 BlogData: action.payload,
+                loading: { ...state.loading, BlogData: false },
+                errors: { ...state.errors, BlogData: null },
+                fetched: { ...state.fetched, BlogData: true },
+            };
+        case FETCH_BLOG_FAILURE:
+            return {
+                ...state,
+                loading: { ...state.loading, BlogData: false },
+                errors: { ...state.errors, BlogData: action.payload },
             };
 
+        case FETCH_WILDLIFE_REQUEST:
+            return {
+                ...state,
+                loading: { ...state.loading, WildlifeData: true },
+                errors: { ...state.errors, WildlifeData: null },
+            };
         case FETCH_WILDLIFE_DATA:
             return {
                 ...state,
                 WildlifeData: action.payload,
+                loading: { ...state.loading, WildlifeData: false },
+                errors: { ...state.errors, WildlifeData: null },
+                fetched: { ...state.fetched, WildlifeData: true },
+            };
+        case FETCH_WILDLIFE_FAILURE:
+            return {
+                ...state,
+                loading: { ...state.loading, WildlifeData: false },
+                errors: { ...state.errors, WildlifeData: action.payload },
             };
 
+        case FETCH_GOV_PROGRAM_REQUEST:
+            return {
+                ...state,
+                loading: { ...state.loading, GovProgram: true },
+                errors: { ...state.errors, GovProgram: null },
+            };
         case FETCH_GOV_PROGRAM_DATA:
-            return{
+            return {
                 ...state,
                 GovProgram: action.payload,
-            }
+                loading: { ...state.loading, GovProgram: false },
+                errors: { ...state.errors, GovProgram: null },
+                fetched: { ...state.fetched, GovProgram: true },
+            };
+        case FETCH_GOV_PROGRAM_FAILURE:
+            return {
+                ...state,
+                loading: { ...state.loading, GovProgram: false },
+                errors: { ...state.errors, GovProgram: action.payload },
+            };
 
+        case FETCH_TEAM_REQUEST:
+            return {
+                ...state,
+                loading: { ...state.loading, TeamData: true },
+                errors: { ...state.errors, TeamData: null },
+            };
         case FETCH_TEAM_DATA:
-            return{
+            return {
                 ...state,
                 TeamData: action.payload,
-            }
-            
+                loading: { ...state.loading, TeamData: false },
+                errors: { ...state.errors, TeamData: null },
+                fetched: { ...state.fetched, TeamData: true },
+            };
+        case FETCH_TEAM_FAILURE:
+            return {
+                ...state,
+                loading: { ...state.loading, TeamData: false },
+                errors: { ...state.errors, TeamData: action.payload },
+            };
+
         default:
             return state;
     }
-}
+};
 
 export default reducer

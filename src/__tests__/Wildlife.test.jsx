@@ -1,19 +1,19 @@
 import axios from "axios";
-import Wildlife from "../Pages/Wildlife";
-import reducer from "../redux/reducers/reducer";
-import { Provider } from "react-redux";
-import { createStore } from "redux";
-import { render, screen, fireEvent } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { FetchWildlifeData } from "../redux/action/action";
+import {
+  FETCH_WILDLIFE_REQUEST,
+  FETCH_WILDLIFE_DATA,
+} from "../redux/action/actionType";
 import { vi } from "vitest";
 
 vi.mock("axios");
 
-describe("test case for api fetching", () => {
-  //test case to check api for Wildlife data will call properly or not by using api mocking
-  it("test for api of wildlife data", async () => {
-    //test scenario
+describe("FetchWildlifeData", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it("dispatches request and success with wildlife payload", async () => {
     const tempData = [
       {
         id: 1,
@@ -24,20 +24,22 @@ describe("test case for api fetching", () => {
         status: "Vulnerable",
         lifespan: 60,
         weight: 6000,
-        height: 300,
+        height: 3.2,
         speed: 40,
-        imageUrl:
-          "https://cdn.mos.cms.futurecdn.net/v2/t:0,l:240,cw:1440,ch:1080,q:80,w:1440/TVR7E3Kuzg2iRhKkjZPeWk.jpg",
+        imageUrl: "https://example.com/elephant.jpg",
       },
     ];
 
     axios.get.mockResolvedValue({ data: tempData });
-
     const dispatch = vi.fn();
 
-    const wildlifeData = await FetchWildlifeData(1)(dispatch);
+    await FetchWildlifeData()(dispatch);
 
-    //expected result
-    expect(axios.get).toHaveBeenCalled();
+    expect(axios.get).toHaveBeenCalledTimes(1);
+    expect(dispatch).toHaveBeenCalledWith({ type: FETCH_WILDLIFE_REQUEST });
+    expect(dispatch).toHaveBeenCalledWith({
+      type: FETCH_WILDLIFE_DATA,
+      payload: tempData,
+    });
   });
 });

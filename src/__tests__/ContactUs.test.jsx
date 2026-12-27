@@ -1,94 +1,53 @@
-import React from 'react';
+import React from "react";
 import ContactUs from "../Pages/ContactUs";
-import {render, screen, fireEvent, waitFor} from "@testing-library/react";
-import { ToastContainer } from 'react-toastify';
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { ToastContainer } from "react-toastify";
 
-//test cases for all input box whether they are present in the  document or not
-describe("test for input fields of contact form", ()=>{
-    //test case for firstname input field
-    it("testcase for firstname", ()=>{
-        const {getByTestId} = render(<ContactUs />);
+describe("ContactUs form", () => {
+  it("renders all required input fields", () => {
+    render(<ContactUs />);
+    expect(screen.getByTestId("firstName")).toBeInTheDocument();
+    expect(screen.getByTestId("lastName")).toBeInTheDocument();
+    expect(screen.getByTestId("email")).toBeInTheDocument();
+    expect(screen.getByTestId("contactNumber")).toBeInTheDocument();
+    expect(screen.getByTestId("message")).toBeInTheDocument();
+  });
 
-        // test scenario
-        const input = screen.getByTestId("firstName");
+  it("keeps submit button disabled initially", () => {
+    render(<ContactUs />);
+    expect(screen.getByTestId("button")).toBeDisabled();
+  });
 
-        // expected result 
-        expect(input).toBeInTheDocument();
+  it("submits valid form without crashing and shows toast", async () => {
+    render(
+      <>
+        <ToastContainer />
+        <ContactUs />
+      </>,
+    );
+
+    fireEvent.change(screen.getByTestId("firstName"), {
+      target: { value: "Asha" },
     });
-
-    // testcase for lastname 
-    it("testcase for lastname", ()=>{
-        const {getByTestId} = render(<ContactUs />);
-
-        // test scenario
-        const input = screen.getByTestId("lastName");
-
-        // expected result 
-        expect(input).toBeInTheDocument();
+    fireEvent.change(screen.getByTestId("lastName"), {
+      target: { value: "Rao" },
     });
-
-    //test case for email
-    it("testcase for email", ()=>{
-        const {getByTestId} = render(<ContactUs />);
-
-        // test scenario
-        const input = screen.getByTestId("email");
-
-        // expected result 
-        expect(input).toBeInTheDocument();
+    fireEvent.change(screen.getByTestId("email"), {
+      target: { value: "asha@example.com" },
     });
-
-    // test case for contact number 
-    it("testcase for contact number", ()=>{
-        const {getByTestId} = render(<ContactUs />);
-
-        // test scenario
-        const input = screen.getByTestId("contactNumber");
-
-        // expected result 
-        expect(input).toBeInTheDocument();
+    fireEvent.change(screen.getByTestId("contactNumber"), {
+      target: { value: "9876543210" },
     });
-
-    // test case for message box 
-    it("testcase for message", ()=>{
-        const {getByTestId} = render(<ContactUs />);
-
-        // test scenario
-        const input = screen.getByTestId("message");
-
-        // expected result 
-        expect(input).toBeInTheDocument();
+    fireEvent.change(screen.getByTestId("message"), {
+      target: { value: "Interested in volunteering." },
     });
+    fireEvent.click(screen.getByTestId("default-checkbox"));
+
+    const btn = screen.getByTestId("button");
+    await waitFor(() => expect(btn).not.toBeDisabled());
+    fireEvent.click(btn);
+
+    const successMsg = await screen.findByText(/Form submitted successfully/i);
+    expect(successMsg).toBeInTheDocument();
+  });
 });
-
-
-//test case to check the whether the button is disabled or not and success message will appear for onclick of a button
-describe("test for submit button", ()=>{
-    //test case to check disbaled button
-    it("testcase for disbaled property", ()=>{
-        const {getByTestId} = render(<ContactUs />);
-
-        //test scenario
-        const btn = screen.getByTestId("button");
-
-        //expected result
-        expect(btn).toHaveAttribute("disabled");
-    });
-
-    // // test case for onclick event of the button 
-    // it("testcase for onClick event", async ()=>{
-    //     render(
-    //     <>
-    //     <ToastContainer />
-    //     <ContactUs/>
-    //     </>
-    // )
-    //     //test scenario
-    //     const btn = screen.getByTestId("button");
-    //     fireEvent.click(btn);
-
-    //     // expected result 
-    //     const successMsg = await screen.findByText(/Form submitted successfully/i);
-    //     expect(successMsg).toBeInTheDocument();
-    // })
-})

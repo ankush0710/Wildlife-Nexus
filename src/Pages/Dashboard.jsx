@@ -16,7 +16,8 @@ const Dashboard = () => {
   const initiativesData = useSelector((state) => state.Initiatives);
   const recognitionData = useSelector((state) => state.recognitionData);
   const fundingData = useSelector((state) => state.FundingData);
-  const [current, setCurrent] = useState(0);
+  const [founderIndex, setFounderIndex] = useState(0);
+  const [leaderIndex, setLeaderIndex] = useState(0);
   const [isShown, setIsShown] = useState(null);
 
   return (
@@ -31,111 +32,115 @@ const Dashboard = () => {
             muted
             loop
             playsInline
+            preload="metadata"
+            poster={initiativeImage}
             className="w-full h-full object-cover"
           >
             <source src={bannerVideo} type="video/mp4" />
           </video>
-          <div className="bg-black absolute inset-0 opacity-50"></div>
+          <div className="bg-black absolute inset-0 opacity-50" />
           <div className="absolute z-10 inset-0 top-1/2 space-y-4">
             <h1 className="text-4xl text-center text-[#FFF8F0] font-body font-bold md:text-7xl">
               Welcome To
             </h1>
-            <h1 className="text-xl text-center text-[#44A194] font-heading font-bold md:text-3xl">
+            <p className="text-xl text-center text-[#44A194] font-heading font-bold md:text-3xl">
               Wildlife Nexus
-            </h1>
+            </p>
           </div>
         </div>
       </div>
 
-      {/* introduction of the organzation section*/}
+      {/* Introduction section */}
       <section id="whoWeAre">
-        <h1 className="text-2xl font-heading text-center font-bold text-[#44A194] md:text-4xl md:my-5">
+        <h2 className="text-2xl font-heading text-center font-bold text-[#44A194] md:text-4xl md:my-5">
           {dasboardData[0].title}
-        </h1>
+        </h2>
         <div className="my-5 md:flex md:justify-between">
-          <div id="text-contain" className="mx-10">
-            <p className="text-center text-gray-500 mt-4 text-lg text-justify">
+          <div className="mx-10">
+            <p className="text-gray-500 mt-4 text-lg text-justify">
               {dasboardData[0].description}
             </p>
           </div>
           <div className="my-4 mx-5 min-w-64 h-auto md:w-xl lg:w-5xl border border-gray-400 rounded-lg md:shadow-xl">
             <img
               src={dasboardData[0].image}
-              alt="dear-image"
+              alt="Deer in a natural forest habitat"
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover rounded-lg"
             />
           </div>
         </div>
       </section>
 
-      <div className="border-1 border-gray-400 m-5"></div>
+      <div className="border border-gray-400 m-5" />
 
-      {/* this section describe about the work we are doing */}
+      {/* What we serve section */}
       <section id="WhatWeServe">
-        <h1 className="mt-7 text-2xl font-heading text-center font-bold text-[#44A194] md:text-4xl md:mt-10">
+        <h2 className="mt-7 text-2xl font-heading text-center font-bold text-[#44A194] md:text-4xl md:mt-10">
           {dasboardData[1].title}
-        </h1>
+        </h2>
         <div className="my-5 md:flex md:justify-between md:flex-row-reverse">
-          <div id="text-contain" className="mx-10">
-            <p className="text-center text-gray-500 mt-4 text-lg text-justify">
+          <div className="mx-10">
+            <p className="text-gray-500 mt-4 text-lg text-justify">
               {dasboardData[1].description}
             </p>
           </div>
           <div className="my-4 mx-5 min-w-64 h-auto md:w-xl lg:w-full border border-gray-400 rounded-lg md:shadow-xl">
             <img
               src={dasboardData[1].image}
-              alt="dear-image"
+              alt="Eagle flying above the wilderness"
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover rounded-lg"
             />
           </div>
         </div>
       </section>
 
-      <div className="border-1 border-gray-400 m-5"></div>
+      <div className="border border-gray-400 m-5" />
 
-      {/* meet the founder of the oganization section  */}
-      <section id="carousal">
-        <h1 className="mt-10 text-3xl font-heading text-center font-bold text-[#44A194] md:text-5xl">
+      {/* Founders carousel */}
+      <section id="founders-carousel">
+        <h2 className="mt-10 text-3xl font-heading text-center font-bold text-[#44A194] md:text-5xl">
           Meet Our Founders
-        </h1>
-        <div id="carousal" className="relative w-[100%] h-4xl mt-10">
-          <Carausal current={current} carousalData={carousalData} />
+        </h2>
+        <div className="relative w-full mt-10">
+          <Carausal current={founderIndex} carousalData={carousalData} />
           <CaraousalPagination
-            current={current}
-            setCurrent={setCurrent}
+            current={founderIndex}
+            setCurrent={setFounderIndex}
             totalCards={carousalData.length}
+            label="founders"
           />
         </div>
       </section>
 
-      {/*This section describes Importance of Nature and Wildlife conservation */}
+      {/* Importance of Nature and Wildlife conservation */}
       <section id="NatureAndWildlife">
         <div className="w-full md:flex md:justify-center">
           <div
-            id="image-container flex-1"
             style={{ backgroundImage: `url('${natureImage}')` }}
-            className="relative w-full md:w-[50%] h-[350px] md:h-auto bg-cover bg-center"
+            className="relative flex-1 w-full md:w-[50%] h-[350px] md:h-auto bg-cover bg-center"
           >
-            <div className="absolute inset-0 bg-black opacity-50"></div>
+            <div className="absolute inset-0 bg-black opacity-50" />
           </div>
-          <div id="text-container" className="my-10 mx-5 md:w-[50%]">
-            <h1 className="font-heading text-[#406093] text-2xl text-center font-bold md:text-4xl">
-              Why Nature and Wildlife Conservation is important ?
-            </h1>
-            {informationData.map((q) => {
-              return (
-                <p className="px-5 py-5">
-                  <FontAwesomeIcon
-                    icon="fa-solid fa-check"
-                    className="text-[#C08552] text-2xl font-bold"
-                  />
-                  <span className="text-gray-600 text-lg font-body px-3 leading-10">
-                    {q.message}
-                  </span>
-                </p>
-              );
-            })}
-            <p className="font-body text-lg text-gray-600 pt-10 md:text-base text-center md:text-xl">
+          <div className="my-10 mx-5 md:w-[50%]">
+            <h2 className="font-heading text-[#406093] text-2xl text-center font-bold md:text-4xl">
+              Why Nature and Wildlife Conservation is Important?
+            </h2>
+            {informationData.map((q) => (
+              <p key={q.id} className="px-5 py-5">
+                <FontAwesomeIcon
+                  icon="fa-solid fa-check"
+                  className="text-[#C08552] text-2xl font-bold"
+                />
+                <span className="text-gray-600 text-lg font-body px-3 leading-10">
+                  {q.message}
+                </span>
+              </p>
+            ))}
+            <p className="font-body text-lg text-gray-600 pt-10 text-center md:text-xl">
               <FontAwesomeIcon
                 icon="fa-solid fa-quote-right"
                 className="ps-3 pb-1 rotate-y-180"
@@ -150,147 +155,144 @@ const Dashboard = () => {
         </div>
       </section>
 
-      {/*This section describes How climate change can affect wildlife */}
+      {/* Climate change section */}
       <section id="ClimateAndWildlife">
         <div className="w-full mb-10 md:mt-5 md:flex md:justify-center md:flex-row-reverse">
           <div
-            id="image-container flex-1"
             style={{ backgroundImage: `url('${climateImage}')` }}
-            className="relative w-full md:w-[50%] h-[350px] md:h-auto bg-cover bg-center"
+            className="relative flex-1 w-full md:w-[50%] h-[350px] md:h-auto bg-cover bg-center"
           >
-            <div className="absolute inset-0 bg-black opacity-50"></div>
+            <div className="absolute inset-0 bg-black opacity-50" />
           </div>
-          <div id="text-container" className="my-10 mx-5 md:w-[50%]">
-            <h1 className="font-heading text-[#44A194] pb-10 text-2xl text-center font-bold lg:text-4xl">
-              How Climate Change affects Wildlife ?
-            </h1>
-            {climateWildlifeData.map((s) => {
-              return (
-                <>
-                  <p className="p-3">
-                    <FontAwesomeIcon
-                      icon="fa-solid fa-check"
-                      className="text-[#2FA4D7] text-2xl font-bold"
-                    />
-                    <span className="text-[#408A71] text-lg font-heading font-semibold px-3 md:text-xl">
-                      {s.subHeading}
-                    </span>
-                  </p>
-                  <p className="pl-15 pb-5 text-gray-600 text-lg font-heading px-3 md:text-xl">
-                    {s.message}
-                  </p>
-                  <p className="pl-15 text-gray-600 text-lg font-semibold font-heading md:text-xl">
-                    Example:-
-                  </p>
-                  <div className="py-8">
-                    {s.example.map((example) => {
-                      return (
-                        <p className=" pl-20 md:text-[17px]">
-                          <span>
-                            <FontAwesomeIcon
-                              icon="fa-solid fa-arrow-right"
-                              className="px-5 text-[#408A71]"
-                            />
-                          </span>
-                          {example}
-                        </p>
-                      );
-                    })}
-                  </div>
-                </>
-              );
-            })}
+          <div className="my-10 mx-5 md:w-[50%]">
+            <h2 className="font-heading text-[#44A194] pb-10 text-2xl text-center font-bold lg:text-4xl">
+              How Climate Change Affects Wildlife?
+            </h2>
+            {climateWildlifeData.map((s) => (
+              <div key={s.id}>
+                <p className="p-3">
+                  <FontAwesomeIcon
+                    icon="fa-solid fa-check"
+                    className="text-[#2FA4D7] text-2xl font-bold"
+                  />
+                  <span className="text-[#408A71] text-lg font-heading font-semibold px-3 md:text-xl">
+                    {s.subHeading}
+                  </span>
+                </p>
+                <p className="pl-12 pb-5 text-gray-600 text-lg font-heading px-3 md:text-xl">
+                  {s.message}
+                </p>
+                <p className="pl-12 text-gray-600 text-lg font-semibold font-heading md:text-xl">
+                  Example:
+                </p>
+                <div className="py-4">
+                  {s.example.map((example, idx) => (
+                    <p key={idx} className="pl-12 md:pl-20 py-1 md:text-[17px]">
+                      <FontAwesomeIcon
+                        icon="fa-solid fa-arrow-right"
+                        className="px-3 text-[#408A71]"
+                      />
+                      {example}
+                    </p>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* This section describes the core initiatves towards wildlife conservation*/}
+      {/* Core initiatives section */}
       <section id="CoreInitiative">
-        <div className="w-full mb-10 md:mt-5 md:flex md:justify-center ">
+        <div className="w-full mb-10 md:mt-5 md:flex md:justify-center">
           <div
-            id="image-container flex-1"
             style={{ backgroundImage: `url('${initiativeImage}')` }}
-            className="relative w-full md:w-[50%] h-[350px] md:h-auto bg-cover bg-center"
+            className="relative flex-1 w-full md:w-[50%] h-[350px] md:h-auto bg-cover bg-center"
           >
-            <div className="absolute inset-0 bg-black opacity-50"></div>
+            <div className="absolute inset-0 bg-black opacity-50" />
           </div>
-          <div id="text-container" className="my-10 mx-5 md:w-[50%]">
-            <h1 className="font-heading text-[#44A194] pb-10 text-2xl text-center font-bold md:text-4xl">
+          <div className="my-10 mx-5 md:w-[50%]">
+            <h2 className="font-heading text-[#44A194] pb-10 text-2xl text-center font-bold md:text-4xl">
               Core Initiatives
-            </h1>
-            {initiativesData.map((i) => {
-              return (
-                <>
-                  <p className="p-3">
-                    <FontAwesomeIcon
-                      icon="fa-solid fa-check-double"
-                      className="text-[#111FA2] text-xl font-bold"
-                    />
-                    <span
-                      className="text-gray-500 text-xl font-heading font-semibold px-3 cursor-pointer hover:text-2xl hover:text-[#]"
-                      onMouseEnter={() => setIsShown(i.id)}
-                      onMouseLeave={() => setIsShown(null)}
-                    >
-                      {i.initiative}
-                    </span>
-                  </p>
+            </h2>
+            {initiativesData.map((i) => (
+              <div key={i.id}>
+                <button
+                  type="button"
+                  aria-expanded={isShown === i.id}
+                  onClick={() => setIsShown((prev) => (prev === i.id ? null : i.id))}
+                  onMouseEnter={() => setIsShown(i.id)}
+                  onMouseLeave={() => setIsShown(null)}
+                  className="flex w-full items-center p-3 text-left cursor-pointer"
+                >
+                  <FontAwesomeIcon
+                    icon="fa-solid fa-check-double"
+                    className="text-[#111FA2] text-xl font-bold shrink-0"
+                  />
+                  <span className="text-gray-600 text-xl font-heading font-semibold px-3 transition-colors hover:text-[#44A194]">
+                    {i.initiative}
+                  </span>
+                </button>
 
-                  <div
-                    className={`overflow-hidden transition-all ease-in-out duration-500 ${isShown === i.id ? "py-5 opacity-100" : "max-h-0 opacity-0"}`}
-                  >
-                    {i.description.map((description) => {
-                      return (
-                        <p className=" pl-10 pt-2 font-semibold text-[#406093]">
-                          <span>
-                            <FontAwesomeIcon
-                              icon="fa-solid fa-arrow-right"
-                              className="px-5 text-[#406093]"
-                            />
-                          </span>
-                          {description}
-                        </p>
-                      );
-                    })}
-                  </div>
-                </>
-              );
-            })}
+                <div
+                  className={`overflow-hidden transition-all ease-in-out duration-500 ${
+                    isShown === i.id ? "max-h-48 py-3 opacity-100" : "max-h-0 opacity-0"
+                  }`}
+                >
+                  {i.description.map((description, idx) => (
+                    <p key={idx} className="pl-10 pt-2 font-semibold text-[#406093]">
+                      <FontAwesomeIcon
+                        icon="fa-solid fa-arrow-right"
+                        className="px-3 text-[#406093]"
+                      />
+                      {description}
+                    </p>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* goverment recongition in form of caraousal section  */}
-      <section id="carousal">
-        <h1 className="mt-10 text-3xl font-heading text-center font-bold text-[#C44A3A] md:text-5xl">
-          Some Global Leaders also Appreciate and Recognize our Work
-        </h1>
-        <div id="carousal" className="relative w-[100%] h-4xl  mt-10">
-          <Carausal current={current} carousalData={recognitionData} />
+      {/* Global leaders recognition carousel */}
+      <section id="recognition-carousel">
+        <h2 className="mt-10 text-3xl font-heading text-center font-bold text-[#C44A3A] md:text-5xl">
+          Global Leaders Recognizing Conservation Work
+        </h2>
+        <div className="relative w-full mt-10">
+          <Carausal current={leaderIndex} carousalData={recognitionData} />
           <CaraousalPagination
-            current={current}
-            setCurrent={setCurrent}
+            current={leaderIndex}
+            setCurrent={setLeaderIndex}
             totalCards={recognitionData.length}
+            label="global leaders"
           />
         </div>
       </section>
 
-      <div className="border-1 border-gray-400 mx-6"></div>
-      {/* In This section we shown which agencies and ministries are funded  */}
+      <div className="border border-gray-400 mx-6 my-8" />
+
+      {/* Funded organizations section */}
       <section id="FundedInfo">
         <div className="w-full overflow-hidden mb-10">
-          <div id="text-container" className="w-full mt-5 mx-5">
-            <h1 className="font-heading text-[#44A194] pb-10 text-2xl text-center font-bold md:text-4xl">
+          <div className="w-full mt-5 px-5">
+            <h2 className="font-heading text-[#44A194] pb-10 text-2xl text-center font-bold md:text-4xl">
               Funded Organizations
-            </h1>
+            </h2>
           </div>
-          <div id="logo-container" className="w-full px-5 grid grid-cols-3 gap-4 justify-items-center md:grid-cols-5 md:gap-6">
-            {fundingData.map((fd) => {
-              return (
-                <div key={fd.id} className="w-26 h-26 md:w-32 md:h-32">
-                  <img src={fd.logoUrl} alt={fd.id} className="w-full h-full object-contain object-center" />
-                </div>
-              );
-            })}
+          <div className="w-full px-5 grid grid-cols-3 gap-4 justify-items-center md:grid-cols-5 md:gap-6">
+            {fundingData.map((fd) => (
+              <div key={fd.id} className="w-24 h-24 md:w-32 md:h-32">
+                <img
+                  src={fd.logoUrl}
+                  alt={`Partner organization ${fd.id}`}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-contain object-center"
+                />
+              </div>
+            ))}
           </div>
         </div>
       </section>

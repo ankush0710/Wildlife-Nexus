@@ -1,39 +1,36 @@
-import React, { useState } from "react";
+import React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
-const CaraousalPagination = ({ totalCards, current, setCurrent }) => {
+const CaraousalPagination = ({ totalCards, current, setCurrent, label = "carousel" }) => {
+  if (!totalCards || totalCards <= 1) return null;
 
-  // function for go to previous slide
   const prevSlide = () => {
-    if (current === 0) {
-      setCurrent(totalCards - 1);
-    }
-    else{
-      setCurrent(current - 1)
-    }
+    setCurrent(current === 0 ? totalCards - 1 : current - 1);
   };
 
-  // function for go to next slide
   const nextSlide = () => {
-    if (current === totalCards - 1) {
-      setCurrent(0);
-    }
-    else{
-      setCurrent(current + 1);
-    }
+    setCurrent(current === totalCards - 1 ? 0 : current + 1);
   };
 
   return (
-    <>
-      <div className="absolute inset-0 h-full w-full flex justify-between items-center text-black px-5">
-        <button onClick={prevSlide} className="absolute left-4 top-1/2 -translate-y-10 text-xl md:text-4xl">
-          <FontAwesomeIcon icon="fa-solid fa-angle-left" />
-        </button>
-        <button onClick={nextSlide} className="absolute right-4 top-1/2 -translate-y-10 text-xl md:text-4xl">
-          <FontAwesomeIcon icon="fa-solid fa-angle-right" />
-        </button>
-      </div>
-    </>
+    <div className="pointer-events-none absolute inset-0 h-full w-full flex justify-between items-center px-5">
+      <button
+        type="button"
+        onClick={prevSlide}
+        aria-label={`Previous ${label} slide`}
+        className="pointer-events-auto cursor-pointer absolute left-4 top-1/2 -translate-y-10 rounded-full bg-white/70 p-2 text-xl text-black shadow hover:bg-white md:text-3xl"
+      >
+        <FontAwesomeIcon icon="fa-solid fa-angle-left" />
+      </button>
+      <button
+        type="button"
+        onClick={nextSlide}
+        aria-label={`Next ${label} slide`}
+        className="pointer-events-auto cursor-pointer absolute right-4 top-1/2 -translate-y-10 rounded-full bg-white/70 p-2 text-xl text-black shadow hover:bg-white md:text-3xl"
+      >
+        <FontAwesomeIcon icon="fa-solid fa-angle-right" />
+      </button>
+    </div>
   );
 };
 

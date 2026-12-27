@@ -12,6 +12,18 @@ export default defineConfig({
     }),
     tailwindcss(),
   ],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          vendor: ['react', 'react-dom', 'react-router-dom'],
+          redux: ['react-redux', 'redux', 'redux-thunk'],
+          charts: ['recharts'],
+          forms: ['formik', 'yup'],
+        },
+      },
+    },
+  },
   test : {
     globals: true,
     environment: 'jsdom',

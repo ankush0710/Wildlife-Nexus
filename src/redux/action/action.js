@@ -1,102 +1,100 @@
-import {FETCH_PROGRAM_DATA, FETCH_BLOG_DATA, FETCH_WILDLIFE_DATA, FETCH_GOV_PROGRAM_DATA, FETCH_TEAM_DATA} from "./actionType";
+import {
+  FETCH_PROGRAM_REQUEST,
+  FETCH_PROGRAM_DATA,
+  FETCH_PROGRAM_FAILURE,
+  FETCH_BLOG_REQUEST,
+  FETCH_BLOG_DATA,
+  FETCH_BLOG_FAILURE,
+  FETCH_WILDLIFE_REQUEST,
+  FETCH_WILDLIFE_DATA,
+  FETCH_WILDLIFE_FAILURE,
+  FETCH_GOV_PROGRAM_REQUEST,
+  FETCH_GOV_PROGRAM_DATA,
+  FETCH_GOV_PROGRAM_FAILURE,
+  FETCH_TEAM_REQUEST,
+  FETCH_TEAM_DATA,
+  FETCH_TEAM_FAILURE,
+} from "./actionType";
 import axios from "axios";
 
+function createFetchThunk({
+  url,
+  stateKey,
+  label,
+  requestType,
+  successType,
+  failureType,
+}) {
+  return ({ force = false } = {}) => {
+    return async (dispatch, getState) => {
+      const state = typeof getState === "function" ? getState() : undefined;
+      if (!force && state?.fetched?.[stateKey]) {
+        return;
+      }
 
-// function for fetching program data 
-export const FetchProgramData = () => {
-    return async (dispatch) => {
+      dispatch({ type: requestType });
 
-        // data will come from api through axios and use redux-thunk middleware  
-        try{
-            const response = await axios.get("https://sheet2api.com/v1/FQT6wK8QRCyE/program");
-            
-            // dispach the data come from api 
-            dispatch({
-                type: FETCH_PROGRAM_DATA,
-                payload: response.data,
-            });
-            
-        }
-        catch(error){
-            console.log("program data error: ", error);
-        }
-    }
+      try {
+        const response = await axios.get(url);
+        dispatch({
+          type: successType,
+          payload: Array.isArray(response.data) ? response.data : [],
+        });
+      } catch (error) {
+        console.error(`${label} error:`, error);
+        dispatch({
+          type: failureType,
+          payload:
+            error?.response?.data?.message ||
+            error?.message ||
+            `Failed to load ${label}. Please try again.`,
+        });
+      }
+    };
+  };
 }
 
+export const FetchProgramData = createFetchThunk({
+  url: "https://sheet2api.com/v1/FQT6wK8QRCyE/program",
+  stateKey: "ProgramData",
+  label: "program data",
+  requestType: FETCH_PROGRAM_REQUEST,
+  successType: FETCH_PROGRAM_DATA,
+  failureType: FETCH_PROGRAM_FAILURE,
+});
 
-// function for fetching blog data 
-export const FetchBlogData = () => {
-    return async (dispatch) => {
+export const FetchBlogData = createFetchThunk({
+  url: "https://sheet2api.com/v1/FQT6wK8QRCyE/blog",
+  stateKey: "BlogData",
+  label: "blog data",
+  requestType: FETCH_BLOG_REQUEST,
+  successType: FETCH_BLOG_DATA,
+  failureType: FETCH_BLOG_FAILURE,
+});
 
-        // data will come from api through axios and use redux-thunk middleware  
-        try{
-            const response = await axios.get("https://sheet2api.com/v1/FQT6wK8QRCyE/blog");
-            
-            // dispach the data come from api 
-            dispatch({
-                type: FETCH_BLOG_DATA,
-                payload: response.data
-            })
-        }
-        catch(error){
-            console.log("blog data error: ", error);
-        }
+export const FetchWildlifeData = createFetchThunk({
+  url: "https://sheet2api.com/v1/LZ3hk9ALR3i2/animal",
+  stateKey: "WildlifeData",
+  label: "wildlife data",
+  requestType: FETCH_WILDLIFE_REQUEST,
+  successType: FETCH_WILDLIFE_DATA,
+  failureType: FETCH_WILDLIFE_FAILURE,
+});
 
-    }
-}
+export const FetchGovProgramData = createFetchThunk({
+  url: "https://sheet2api.com/v1/LZ3hk9ALR3i2/goverment_initiatives",
+  stateKey: "GovProgram",
+  label: "government initiatives",
+  requestType: FETCH_GOV_PROGRAM_REQUEST,
+  successType: FETCH_GOV_PROGRAM_DATA,
+  failureType: FETCH_GOV_PROGRAM_FAILURE,
+});
 
-//function for fetching the wildlife data
-export const FetchWildlifeData = () => {
-    return async (dispatch) => {
-
-        //data will come from api through the axios and use redux-thunk middleware
-        try{
-            const response = await axios.get("https://sheet2api.com/v1/LZ3hk9ALR3i2/animal");
-
-            // dispach the data come from api
-            dispatch({
-                type: FETCH_WILDLIFE_DATA,
-                payload: response.data,
-            })
-        }
-        catch(error){
-            console.log("wildlife data error: ", error);
-        }
-    }
-}
-
-export const FetchGovProgramData = () => {
-    return async(dispatch) => {
-
-        //data will come from the api through axios and use redux thunk middlware
-        try{
-            const response = await axios.get("https://sheet2api.com/v1/LZ3hk9ALR3i2/goverment_initiatives");
-
-            dispatch({
-                type: FETCH_GOV_PROGRAM_DATA,
-                payload: response.data,
-            })
-        }
-        catch(error){
-            console.log("FETCH_GOV_PROGRAM_DATA: ", FETCH_GOV_PROGRAM_DATA);
-        }
-    }
-}
-
-export const FetchTeamData = () => {
-    return async(dispatch) => {
-
-        //data will come from the api through axios and use redux thunk middlware
-        try{
-            const response = await axios.get("https://sheet2api.com/v1/eylLY7TSQE2G/teamates");
-
-            dispatch({
-                type: FETCH_TEAM_DATA,
-                payload: response.data,
-            })
-        }
-        catch(error){
-            console.log("FETCH_TEAM_DATA: ", error);
-        }
-    }
-}
+export const FetchTeamData = createFetchThunk({
+  url: "https://sheet2api.com/v1/eylLY7TSQE2G/teamates",
+  stateKey: "TeamData",
+  label: "team data",
+  requestType: FETCH_TEAM_REQUEST,
+  successType: FETCH_TEAM_DATA,
+  failureType: FETCH_TEAM_FAILURE,
+});

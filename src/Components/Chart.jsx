@@ -9,7 +9,6 @@ import {
   Tooltip, 
   Legend
 } from "recharts";
-import { RechartsDevtools } from '@recharts/devtools';
 
 const Chart = ({ data }) => {
   return (
