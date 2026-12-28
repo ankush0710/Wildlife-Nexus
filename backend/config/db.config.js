@@ -6,5 +6,6 @@ export const dbConfig = async () => {
         console.log("database has been connected");
     } catch (error) {
         console.error("Error while database connection", error);
+        process.exit(1);    //it stops program immediately if error occurs while connecting to database
     }
 }
