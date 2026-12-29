@@ -25,7 +25,7 @@ const wildlifeSchema = new mongoose.Schema({
     status: {
         type: String,
         required: true,
-        enum: ["Endangered", "Vulnerable", "Least Concern", "Near Threatened"]
+        enum: ["Endangered", "Critically Endangered", "Vulnerable", "Least Concern", "Near Threatened"]
     },
     lifespan: {
         type: Number,
@@ -43,6 +43,10 @@ const wildlifeSchema = new mongoose.Schema({
         type: Number,
     },
     imageUrl: {
+        type: String,
+        trim: true
+    },
+    imagePublicId: {
         type: String,
         trim: true
     }
