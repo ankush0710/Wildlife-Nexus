@@ -1,8 +1,8 @@
 import dotenv from 'dotenv';
+dotenv.config();
+
 import app from './app.js';
 import { dbConfig } from './config/db.config.js';
-
-dotenv.config();
 
 const port = process.env.PORT || 5000;
 
@@ -15,7 +15,7 @@ const startServer = async () => {
 
     } catch (error) {
         console.log("Failed to start server", error);
-        process.exit(1);
+        process.exit(1);             //it stops program immediately if error occurs while connecting to database
     }
 }
 
