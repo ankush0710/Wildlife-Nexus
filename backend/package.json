@@ -1,7 +1,7 @@
 {
-  "name": "backend",
+  "name": "wildlife-nexus-backend",
   "version": "1.0.0",
-  "description": "",
+  "description": "Backend API for Wildlife Nexus (Gaurdians of Wildlife)",
   "license": "ISC",
   "author": "",
   "type": "module",
