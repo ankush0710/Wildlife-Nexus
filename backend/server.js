@@ -2,7 +2,7 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 import app from './app.js';
-import { dbConfig } from './config/db.config.js';
+import { dbConfig } from './src/config/db.config.js';
 
 const port = process.env.PORT || 5000;
 

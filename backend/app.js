@@ -1,6 +1,6 @@
 import express from 'express';
 import cors from 'cors';
-import { wildlifeRouter } from './Routes/wildlife.route.js';
+import { wildlifeRouter } from './src/Routes/wildlife.route.js';
 
 const app = express();
 
