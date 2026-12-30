@@ -1,11 +1,12 @@
 import express from 'express';
 import cors from 'cors';
 import { wildlifeRouter } from './src/Routes/wildlife.route.js';
+import { programRouter } from './src/Routes/program.route.js';
 
 const app = express();
 
 app.use(cors({
-    origin: process.env.CLIENT_URI || "http://localhost:5173",
+    origin: process.env.CLIENT_URI,
     credentials: true
 }));
 
@@ -23,5 +24,8 @@ app.get('/health', (req, res) => {
 
 // 1. wildlife route -> to get all wildlife data and searched data 
 app.use('/', wildlifeRouter);
+
+// 2. program route -> to get all program data, get the program by id, delete program by id
+app.use('/', programRouter);
 
 export default app;
