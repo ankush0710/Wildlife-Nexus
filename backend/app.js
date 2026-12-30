@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import { wildlifeRouter } from './src/Routes/wildlife.route.js';
 import { programRouter } from './src/Routes/program.route.js';
+import { joinTeamRouter } from './src/Routes/joinTeam.route.js';
 
 const app = express();
 
@@ -28,4 +29,6 @@ app.use('/', wildlifeRouter);
 // 2. program route -> to get all program data, get the program by id, delete program by id
 app.use('/', programRouter);
 
+// 3. join our team route -> to submit all the user details through form and saved in the db
+app.use('/', joinTeamRouter);
 export default app;
