@@ -1,5 +1,6 @@
 import { Wildlife } from '../models/wildlife.model.js'
 
+// get all the wildlife details from the Wildlife model from db 
 export const getAllWildlife = async (req, res, next) => {
     try {
         const filter = {}
