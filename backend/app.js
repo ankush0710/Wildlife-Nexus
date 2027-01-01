@@ -3,6 +3,7 @@ import cors from 'cors';
 import { wildlifeRouter } from './src/Routes/wildlife.route.js';
 import { programRouter } from './src/Routes/program.route.js';
 import { joinTeamRouter } from './src/Routes/joinTeam.route.js';
+import { contactRouter } from './src/Routes/contactUs.routes.js';
 
 const app = express();
 
@@ -31,4 +32,7 @@ app.use('/', programRouter);
 
 // 3. join our team route -> to submit all the user details through form and saved in the db
 app.use('/', joinTeamRouter);
+
+// 4. contact us route -> to submit the form to contact with the team
+app.use('/', contactRouter);
 export default app;
